@@ -1,0 +1,58 @@
+/* Process. Every class here is prefixed .process__ (or is .process itself). */
+/* Five segments of one line. The seam between bars is small so the row reads as
+   a single track that darkens step by step and ends in gold. */
+.process__steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-1);
+}
+
+.process__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5) 0 0;
+  border-top: 4px solid var(--process-color);
+}
+
+/* Step 5: the gold bar */
+.process__step:last-child {
+  border-top-color: var(--gold);
+}
+
+.process__num {
+  font-size: clamp(3.5rem, 5.6vw, 5rem);
+  line-height: 0.9;
+  color: var(--process-color);
+}
+
+.process__text {
+  font-size: clamp(1.2rem, 1.55vw, 1.35rem);
+  text-wrap: balance;
+}
+
+/* Under 900px: a vertical stack, numeral beside the text */
+@media (max-width: 899px) {
+  .process__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .process__step {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--s-4);
+    padding: var(--s-3) 0;
+  }
+
+  .process__num {
+    flex: none;
+    width: 1.1em;
+    font-size: clamp(3rem, 12vw, 3.75rem);
+  }
+
+  .process__text {
+    max-width: 28ch;
+    font-size: 1.25rem;
+  }
+}

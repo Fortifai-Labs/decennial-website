@@ -1,0 +1,72 @@
+/* Design tokens. The brand colors are the only thing kept from the old site. */
+:root {
+  /* Neutrals: the page is white with a true neutral grey for alternate bands */
+  --white: #ffffff;
+  --grey: #f4f4f5; /* alternate band, panels on white */
+  --grey-tile: #f1f1f3; /* headshot tiles */
+  --grey-deep: #e6e6ea; /* hover step for grey tiles */
+  --ink: #1d1a20;
+  --ink-2: #5c5961; /* secondary text: 6.8:1 on white, 6.2:1 on grey */
+
+  /* Aubergine is an accent: the hero scrim, the Reach band and the footer, nowhere else */
+  --aub-950: #1b1320;
+  --aub-900: #241a2a;
+  --aub-800: #312439; /* brand primary */
+
+  /* Gold is scarce: primary button, active journey year, process step 5, globe highlights, focus ring on dark */
+  --gold: #ebbe07;
+  --gold-hover: #d4a900;
+
+  /* Sub-brands */
+  --empirix: #013823;
+  --empirix-accent: #94d4b6;
+  --grid: #1f035b;
+  --grid-accent: #9883e5;
+
+  /* Roles. Light surfaces by default; .on-dark (hero, Reach, footer) swaps them in base.css. */
+  --text: var(--ink);
+  --text-2: var(--ink-2);
+  --focus: var(--ink);
+  --line: #e3e3e6;
+  --line-strong: rgba(29, 26, 32, 0.25);
+  --surface-hover: rgba(29, 26, 32, 0.06);
+  /* Panels: grey with no border on white bands; .on-grey makes them white with a line */
+  --panel-bg: var(--grey);
+  --panel-line: transparent;
+
+  /* Spacing scale: 4, 8, 12, 16, 24, 32, 48, 72, 96, 144 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+  --s-9: 96px;
+  --s-10: 144px;
+
+  /* Layout */
+  --wrap: 1200px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section-y: clamp(36px, 4.5vw, 60px);
+  --nav-h: 72px;
+  /* Distance from the viewport edge to the wrap's content edge, for full-bleed tracks */
+  --wrap-edge: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+
+  /* Radius by hierarchy */
+  --r-lg: 28px; /* photos and panels */
+  --r-md: 16px; /* inputs and small tiles */
+  --r-pill: 999px; /* buttons and chips */
+
+  /* Type: one family, Archivo variable (width and weight axes) */
+  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --stretch-display: 125%;
+  --stretch-title: 112%;
+  --stretch-body: 100%;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur: 240ms;
+}

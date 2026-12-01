@@ -1,0 +1,137 @@
+/* Hero. Every class here is prefixed .hero__ (or is .hero itself). */
+
+/* Photo and content share one grid cell: the photo is the back layer, the content sits on it. */
+.hero {
+  display: grid;
+  min-height: min(86svh, 780px);
+  background: var(--aub-950);
+}
+
+.hero__media,
+.hero__content {
+  grid-area: 1 / 1;
+}
+
+/* contain: size keeps the photo's own dimensions out of the row height,
+   so the cell is sized by the content and the min-height only. */
+.hero__media {
+  position: relative;
+  contain: size;
+  overflow: hidden;
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 60%;
+}
+
+/* Wide screens crop the photo's height: aim higher so the skyline on the horizon stays in frame */
+@media (min-aspect-ratio: 16 / 9) {
+  .hero__image {
+    object-position: 60% 38%;
+  }
+}
+
+/* Scrims, back to front: a near-neutral dark (#1b1320) that is strongest behind the copy and
+   clears to nothing on the right, so the lake and the campus keep their own colors, and a
+   light top veil for the nav over the pale sky. The photo ends cleanly at the bottom edge. */
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(27, 19, 32, 0.5) 0%, rgba(27, 19, 32, 0) 24%),
+    linear-gradient(
+      to right,
+      rgba(27, 19, 32, 0.78) 0%,
+      rgba(27, 19, 32, 0.62) 34%,
+      rgba(27, 19, 32, 0.2) 62%,
+      rgba(27, 19, 32, 0) 82%
+    );
+}
+
+.hero__content {
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: var(--s-5);
+  padding-block: calc(var(--nav-h) + var(--s-6)) var(--s-7);
+}
+
+/* Same 7.2vw to 7rem as .t-display-1 on desktop. Phones scale faster (10.8vw) so the headline
+   fills the width, and the svh term keeps three lines clear of the nav on short, wide viewports. */
+.hero__title {
+  max-width: 13ch;
+  font-size: clamp(2rem, min(10.8vw, max(7.2vw, 3.4rem), 13svh), 7rem);
+}
+
+.hero__lead {
+  max-width: 56ch;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+@media (max-width: 639px) {
+  .hero__content {
+    padding-bottom: var(--s-6);
+  }
+
+  /* The copy fills the width on phones: the scrim rises from the bottom, behind the text only. */
+  .hero__media::after {
+    background:
+      linear-gradient(to bottom, rgba(27, 19, 32, 0.5) 0%, rgba(27, 19, 32, 0) 20%),
+      linear-gradient(to top, rgba(27, 19, 32, 0.86) 0%, rgba(27, 19, 32, 0.7) 45%, rgba(27, 19, 32, 0) 82%);
+  }
+
+  .hero__image {
+    object-position: 58% 40%;
+  }
+}
+
+/* Load sequence, once: the photo settles, then the copy rises in with a short stagger. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__image {
+    animation: hero-photo 1600ms var(--ease) both;
+  }
+
+  .hero__title,
+  .hero__lead,
+  .hero__actions {
+    animation: hero-rise 700ms var(--ease) both;
+  }
+
+  .hero__title {
+    animation-delay: 350ms;
+  }
+
+  .hero__lead {
+    animation-delay: 470ms;
+  }
+
+  .hero__actions {
+    animation-delay: 590ms;
+  }
+}
+
+@keyframes hero-photo {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

@@ -1,0 +1,323 @@
+/* Journey. Every class here is prefixed .journey__ (or is .journey itself). */
+.journey {
+  /* Same measure as --wrap-edge, but from the section's own width (percent) instead of 100vw,
+     so the first card lines up with the wrap even when a classic scrollbar narrows the page. */
+  --journey-edge: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
+  --journey-gap: var(--s-4);
+  --journey-inset: var(--s-3);
+  --journey-card: min(86vw, 920px);
+}
+
+/* Year buttons and arrows */
+.journey__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+  margin-bottom: var(--s-4);
+}
+
+/* Phones: the year row scrolls sideways and runs off the right edge, so every year keeps
+   a full-size tap target instead of seven being squeezed into the width. */
+.journey__years {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--s-3);
+  min-width: 0;
+  margin-right: calc(var(--gutter) * -1);
+  padding-right: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.journey__years::-webkit-scrollbar {
+  display: none;
+}
+
+.journey__year {
+  flex: none;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid transparent;
+  color: var(--text-2);
+  font-stretch: var(--stretch-title);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.journey__year:hover {
+  color: var(--text);
+}
+
+.journey__year[aria-current='true'] {
+  color: var(--text);
+  border-bottom-color: var(--gold);
+}
+
+.journey__arrows {
+  display: none;
+  flex: none;
+  gap: var(--s-3);
+}
+
+.journey__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--text);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+}
+
+.journey__arrow:focus-visible {
+  border-radius: var(--r-pill);
+}
+
+.journey__arrow:hover {
+  background: var(--surface-hover);
+}
+
+.journey__arrow[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+  background: transparent;
+}
+
+.journey__arrow svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The track: full width of the section, the active card on the wrap's left edge, the next one peeking.
+   The end padding is one track width minus a card, so the last card can reach the wrap edge too.
+   The mask ends the strip at the wrap edge: cards already passed do not show to its left. */
+.journey__track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--journey-gap);
+  /* Block padding leaves room for the focus ring, which the scroll container would clip */
+  margin-block: calc(var(--s-2) * -1);
+  padding: var(--s-2) var(--journey-edge);
+  padding-inline-end: calc(100% - var(--journey-edge) - var(--journey-card));
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent calc(var(--journey-edge) - var(--s-4)),
+    #000 calc(var(--journey-edge) - var(--s-2))
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent calc(var(--journey-edge) - var(--s-4)),
+    #000 calc(var(--journey-edge) - var(--s-2))
+  );
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--journey-edge);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.journey__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keyboard focus on the track shows on the card in view, not as a ring around the full-width strip */
+.journey__track:focus-visible {
+  outline: none;
+}
+
+.journey__track:focus-visible .journey__card[data-active] {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.journey__card {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  width: var(--journey-card);
+  padding: var(--journey-inset);
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.journey__card[data-active] {
+  cursor: auto;
+}
+
+/* Cards waiting their turn: the photo dims (opacity only), the copy keeps its full contrast */
+.journey__card:not([data-active]) .journey__media {
+  opacity: 0.45;
+}
+
+.journey__card:not([data-active]):hover .journey__media {
+  opacity: 0.7;
+}
+
+/* Photo: 4:3, corners concentric with the panel */
+.journey__media {
+  display: grid;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: calc(var(--r-lg) - var(--journey-inset));
+  background: var(--line);
+  transition: opacity var(--dur) var(--ease);
+}
+
+.journey__photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* The Perpetual Grid illustration is drawn on opaque white: a white padded tile, shown whole */
+.journey__media--contain {
+  padding: var(--s-5);
+  background: var(--white);
+}
+
+.journey__media--contain .journey__photo {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  /* The drawing has wide white margins of its own: enlarge it, the tile clips only blank paper */
+  transform: scale(var(--journey-art-scale, 1.35));
+}
+
+.journey__text {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-3) var(--s-3);
+}
+
+.journey__numeral {
+  font-size: clamp(3rem, 5.6vw, 4.5rem);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.journey__title {
+  margin-top: var(--s-2);
+}
+
+.journey__copy {
+  max-width: 46ch;
+}
+
+@media (min-width: 640px) {
+  .journey {
+    --journey-gap: var(--s-5);
+  }
+
+  .journey__controls {
+    margin-bottom: var(--s-5);
+  }
+
+  .journey__years {
+    flex: 0 1 auto;
+    gap: var(--s-6);
+    margin-right: 0;
+    padding-right: 0;
+    overflow-x: visible;
+  }
+
+  .journey__year {
+    min-width: 0;
+    font-size: 1.0625rem;
+  }
+
+  .journey__arrows {
+    display: flex;
+  }
+
+  .journey__text {
+    padding: var(--s-5) var(--s-5) var(--s-4);
+  }
+
+  .journey__media--contain {
+    --journey-art-scale: 1;
+  }
+}
+
+/* Stacked cards: every card takes the height of the longest one and the photo takes up the slack,
+   so a short card leaves no blank strip under it. */
+@media (max-width: 899px) {
+  .journey__track {
+    align-items: stretch;
+  }
+
+  .journey__card {
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
+  }
+
+  /* The photo keeps 16:9 as its floor, so the longest card stays short, and grows with the card */
+  .journey__media {
+    aspect-ratio: auto;
+  }
+
+  .journey__photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 900px) {
+  .journey {
+    --journey-inset: var(--s-4);
+  }
+
+  /* Two columns: every card takes the height of the longest one */
+  .journey__track {
+    align-items: stretch;
+  }
+
+  .journey__card {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    align-content: stretch;
+    gap: var(--s-2);
+  }
+
+  /* The photo keeps 4:3 as its floor and grows with the card when the copy runs longer */
+  .journey__media {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .journey__photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .journey__media--contain {
+    --journey-art-scale: 1.4;
+  }
+
+  /* Top aligned, so the year sits at the same height on every card and longer copy only runs down */
+  .journey__text {
+    gap: var(--s-3);
+    padding: var(--s-5) var(--s-5) var(--s-5) var(--s-6);
+  }
+
+  .journey__title {
+    margin-top: var(--s-2);
+  }
+}

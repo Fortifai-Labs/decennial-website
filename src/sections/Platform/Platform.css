@@ -1,0 +1,214 @@
+/* Platform. Every class here is prefixed .platform__ (or is .platform itself). */
+/* The structure: three panels joined into one object.
+   Large radius on the outside corners, small radius where the parts meet,
+   and a tight seam, so it reads as two halves resting on one base. */
+.platform__structure {
+  --platform-seam: var(--s-2);
+  --platform-joint: 10px;
+  --platform-pad: clamp(20px, 2.6vw, 32px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--platform-seam);
+}
+
+.platform__pillar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--platform-pad);
+  border-radius: var(--r-lg) var(--platform-joint) var(--platform-joint) var(--platform-joint);
+}
+
+.platform__pillar + .platform__pillar {
+  border-radius: var(--platform-joint) var(--r-lg) var(--platform-joint) var(--platform-joint);
+}
+
+.platform__panel-title {
+  font-size: clamp(1.4rem, 2.1vw, 1.75rem);
+}
+
+.platform__panel-copy {
+  max-width: 44ch;
+}
+
+/* The base: full width under both halves. Neutral like them: the two company tiles are the only color. */
+.platform__base {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--platform-pad);
+  border-radius: var(--platform-joint) var(--platform-joint) var(--r-lg) var(--r-lg);
+}
+
+/* Title under the left half, copy under the right half, like the company tiles below them */
+.platform__base-head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: baseline;
+  gap: var(--s-4);
+}
+
+/* Company tiles sit under the two halves, column for column. */
+.platform__companies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+.platform__companies-item {
+  display: grid;
+}
+
+.platform__company {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--platform-surface);
+  border-radius: var(--r-md);
+  background: var(--platform-surface);
+  color: var(--white);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.platform__company:hover {
+  border-color: var(--platform-accent);
+}
+
+.platform__company:focus-visible {
+  border-radius: var(--r-md);
+}
+
+.platform__company-text {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.platform__company-name {
+  color: var(--white);
+}
+
+.platform__company-copy {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--platform-accent);
+}
+
+.platform__company-icon {
+  flex: none;
+  margin-top: 4px;
+  color: var(--platform-accent);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.platform__company:hover .platform__company-icon,
+.platform__company:focus-visible .platform__company-icon {
+  transform: translate(2px, -2px);
+}
+
+/* Capabilities and active platforms, 48px apart (32px on phones) */
+.platform__block {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+}
+
+@media (min-width: 640px) {
+  .platform__block {
+    margin-top: var(--s-7);
+  }
+}
+
+.platform__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.platform__actives {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+
+/* Photo and caption share one grid cell; the caption sits at the bottom. */
+.platform__active {
+  display: grid;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--ink);
+}
+
+.platform__active-photo,
+.platform__active-caption {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.platform__active-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.platform__active-caption {
+  display: flex;
+  align-items: flex-end;
+  padding: var(--platform-active-pad, clamp(20px, 2.4vw, 28px));
+  /* Neutral, black-based scrim: the photo keeps its own color */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 30%, rgba(0, 0, 0, 0) 62%);
+}
+
+.platform__active-title {
+  max-width: 24ch;
+  color: var(--white);
+}
+
+/* Side by side the photo tiles run wide and low */
+@media (min-width: 700px) {
+  .platform__active {
+    aspect-ratio: 5 / 2;
+  }
+}
+
+/* Two columns: the base copy starts on the same line as the right panel's text.
+   The halves split at the seam plus each panel's own padding, so the base head does too. */
+@media (min-width: 900px) {
+  .platform__base-head {
+    column-gap: calc(var(--platform-seam) + 2 * var(--platform-pad));
+  }
+}
+
+@media (max-width: 899px) {
+  .platform__base-head,
+  .platform__companies {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+}
+
+@media (max-width: 699px) {
+  .platform__structure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .platform__pillar {
+    border-radius: var(--r-lg) var(--r-lg) var(--platform-joint) var(--platform-joint);
+  }
+
+  .platform__pillar + .platform__pillar {
+    border-radius: var(--platform-joint);
+  }
+
+  .platform__actives {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+
+  .platform__active {
+    aspect-ratio: 3 / 2;
+  }
+}

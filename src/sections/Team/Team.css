@@ -1,0 +1,162 @@
+/* Team. Every class here is prefixed .team__ (or is .team itself). */
+.team__groups {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.team__group {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.team__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 20px var(--s-4);
+}
+
+/* Ten leaders fill two even rows of five on wide screens. */
+@media (min-width: 900px) {
+  .team__grid--lead {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.team__item {
+  min-width: 0;
+}
+
+.team__person {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  height: 100%;
+}
+
+.team__person:focus-visible {
+  border-radius: var(--r-md);
+}
+
+/* The tile is the backdrop the headshot multiplies into, so the white (or cut out) studio
+   backgrounds take the tile color. scripts/optimize-images.py levels every background
+   to white and frames every head alike, so the photos need no per-person styling here. */
+.team__photo {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--r-md);
+  background: var(--grey-tile);
+  transition: background-color var(--dur) var(--ease);
+}
+
+.team__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  mix-blend-mode: multiply;
+}
+
+.team__text {
+  display: grid;
+  gap: var(--s-1);
+  align-content: start;
+}
+
+.team__name {
+  font-stretch: var(--stretch-title);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--dur-fast) var(--ease);
+}
+
+.team__role,
+.team__company {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.team__nowrap {
+  white-space: nowrap;
+}
+
+.team__company {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  margin-top: var(--s-1);
+}
+
+.team__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  /* Centers the dot on the first text line: (14px * 1.4 - 8px) / 2 */
+  margin-top: 0.36em;
+  border-radius: 50%;
+}
+
+.team__person:hover .team__photo,
+.team__person:focus-visible .team__photo {
+  background: var(--grey-deep);
+}
+
+.team__person:hover .team__name,
+.team__person:focus-visible .team__name {
+  text-decoration-color: currentColor;
+}
+
+/* Phones: three small tiles per row with smaller text, so thirty people take ten rows, not fifteen */
+@media (max-width: 439px) {
+  .team__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px var(--s-3);
+  }
+
+  .team__person {
+    gap: var(--s-2);
+  }
+
+  .team__text {
+    gap: 2px;
+  }
+
+  .team__name {
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .team__role,
+  .team__company {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .team__company {
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .team__dot {
+    /* (13px * 1.35 - 8px) / 2 */
+    margin-top: 0.37em;
+  }
+}
+
+/* Very narrow phones keep two columns: three would break names mid-word */
+@media (max-width: 339px) {
+  .team__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px var(--s-4);
+  }
+}

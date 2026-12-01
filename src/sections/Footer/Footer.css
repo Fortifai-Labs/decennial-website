@@ -1,0 +1,150 @@
+/* Footer. Every class here is prefixed .footer__ (or is .footer itself). */
+.footer {
+  padding-block: var(--s-7) var(--s-5);
+  background: var(--aub-800);
+}
+
+.footer__inner {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.footer__top {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.footer__brand {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  align-content: start;
+}
+
+/* The logo file has transparent padding: the visible mark is 36px tall inside a 60px image,
+   so pull the box in to align the mark optically with the text below it. */
+.footer__home {
+  display: block;
+  margin: -12px 0 -12px -10px;
+}
+
+.footer__logo {
+  width: auto;
+  height: 60px;
+}
+
+.footer__line {
+  max-width: 24ch;
+  font-stretch: var(--stretch-title);
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.footer__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5) var(--s-5);
+  align-items: start;
+}
+
+/* On two columns the long Site list takes the right column and the two short groups stack on the left */
+.footer__group--site {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.footer__group {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+}
+
+.footer__list {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  min-width: 0;
+}
+
+/* The six site links run in two columns of three, so the footer stays low */
+.footer__group--site .footer__list {
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  column-gap: var(--s-6);
+}
+
+.footer__list > li {
+  display: flex;
+}
+
+.footer__link {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--dur-fast) var(--ease);
+}
+
+.footer__link:hover,
+.footer__link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.footer__icon {
+  flex: none;
+  color: var(--text-2);
+}
+
+/* Touch layouts: every footer link is a 44px tall tap target, so the list needs no gap */
+@media (max-width: 899px) {
+  .footer__list {
+    gap: 0;
+  }
+
+  .footer__link {
+    min-height: 44px;
+  }
+
+  .footer__group {
+    gap: var(--s-2);
+  }
+}
+
+/* Narrow phones: half the width cannot hold two link columns, so the six site links run in one */
+@media (max-width: 359px) {
+  .footer__group--site .footer__list {
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+}
+
+@media (min-width: 640px) {
+  .footer__nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer__group--site {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .footer__top {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s-7);
+  }
+}
