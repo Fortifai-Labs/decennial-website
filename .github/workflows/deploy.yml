@@ -28,6 +28,19 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+      # The previous site (April 2026) stays viewable at /old/.
+      - uses: actions/checkout@v4
+        with:
+          ref: ccfcd3b2d877b96044d6f600199f3e727aed9c9c
+          path: legacy
+      - name: Build the previous site into dist/old
+        working-directory: legacy
+        run: |
+          npm ci
+          npx tsc -b
+          npx vite build --base=./
+          mv dist ../dist/old
+
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:

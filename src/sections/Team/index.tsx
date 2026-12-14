@@ -19,6 +19,7 @@ function leadershipRank(person: Person) {
   if (role.includes('Co-Founder')) return 1
   if (role.startsWith('Partner')) return 2
   if (role === 'CEO' || role.endsWith('Chief')) return 3
+  if (role.startsWith('Chief')) return 4
   return -1
 }
 

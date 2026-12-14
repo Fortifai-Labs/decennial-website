@@ -15,10 +15,10 @@
   gap: 20px var(--s-4);
 }
 
-/* Ten leaders fill two even rows of five on wide screens. */
+/* Eleven leaders sit as a row of six and a row of five on wide screens. */
 @media (min-width: 900px) {
   .team__grid--lead {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
